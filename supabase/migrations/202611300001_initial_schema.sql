@@ -26,6 +26,9 @@ create policy alert_states_own_all on public.alert_states for all to authenticat
 create policy snapshots_public_read on public.city_traffic_snapshots for select to anon,authenticated using(observed_at>now()-interval '48 hours');
 create policy recommendations_public_read on public.route_recommendations for select to anon,authenticated using(user_id is null or user_id=(select auth.uid()));
 create policy recommendations_own_insert on public.route_recommendations for insert to authenticated with check((select auth.uid())=user_id);
-grant select on public.traffic_alerts,public.city_traffic_snapshots,public.route_recommendations to anon,authenticated;
-grant select,insert,update,delete on public.profiles,public.user_preferences,public.journeys,public.alert_states to authenticated;
+grant usage on schema public to anon, authenticated, service_role;
+grant select on public.traffic_alerts, public.city_traffic_snapshots, public.route_recommendations to anon, authenticated;
+grant select, insert, update on public.traffic_alerts to service_role;
+grant insert on public.city_traffic_snapshots to service_role;
+grant select, insert, update, delete on public.profiles, public.user_preferences, public.journeys, public.alert_states to authenticated;
 grant insert on public.route_recommendations to authenticated;
