@@ -39,3 +39,10 @@ Project name: `trafficconnect`. Framework Vite, build command `npm run build`, o
 
 ## Release checklist
 Before public metropolitan use: complete remaining journey/alert/AI modules; configure real provider feeds; complete security/privacy/consent review; test mobile accessibility, performance and load; configure error monitoring, backups and operational incident response.
+
+## Additional implemented services
+- `/api/traffic/sync`: verifies a Supabase user session, fetches current TomTom incidents and upserts them into `traffic_alerts` using a server-only service key.
+- `/api/traffic/snapshots`: verifies a Supabase session, samples a small set of named metro corridors from TomTom flow data, and stores time-stamped snapshots.
+- `/api/assistant`: verifies the citizen session and sends a bounded conversation plus current traffic context to a configured OpenAI-compatible chat-completions endpoint. It does not invent traffic data when the feed is unavailable.
+
+Server-only configuration required: `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `TOMTOM_API_KEY`, `AI_PROVIDER_API_KEY`, `AI_PROVIDER_BASE_URL` and `AI_MODEL`. Browser variables are `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` and `VITE_TOMTOM_MAP_KEY`.
