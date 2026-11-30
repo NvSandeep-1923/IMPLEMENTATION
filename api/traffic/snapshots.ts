@@ -1,3 +1,4 @@
+import { adaptWebHandler } from "./_adapter";
 import {createClient} from '@supabase/supabase-js';
 const corridors:Record<string,{name:string;point:[number,number]}[]>={
  Chennai:[{name:'Anna Salai',point:[13.043,80.252]},{name:'Old Mahabalipuram Road',point:[12.964,80.245]},{name:'Kathipara Junction',point:[13.011,80.201]},{name:'GST Road',point:[12.98,80.164]}],
@@ -8,7 +9,7 @@ const corridors:Record<string,{name:string;point:[number,number]}[]>={
  Kolkata:[{name:'EM Bypass',point:[22.53,88.40]},{name:'Park Street',point:[22.55,88.35]},{name:'VIP Road',point:[22.61,88.42]},{name:'Howrah Bridge',point:[22.59,88.35]}],
  Pune:[{name:'Mumbai–Pune Highway',point:[18.57,73.79]},{name:'F C Road',point:[18.52,73.84]},{name:'Nagar Road',point:[18.57,73.91]},{name:'Baner Road',point:[18.56,73.78]}]
 };
-export default async function handler(req:Request){
+async function handler(req:Request){
  if(req.method!=='POST')return Response.json({error:'Method not allowed'},{status:405});
  const token=(req.headers.get('authorization')||'').replace(/^Bearer\s+/i,'');if(!token)return Response.json({error:'Authentication required'},{status:401});
  const url=process.env.SUPABASE_URL||process.env.VITE_SUPABASE_URL,anon=process.env.SUPABASE_ANON_KEY||process.env.VITE_SUPABASE_ANON_KEY,service=process.env.SUPABASE_SERVICE_ROLE_KEY,key=process.env.TOMTOM_API_KEY;
@@ -20,3 +21,5 @@ export default async function handler(req:Request){
  const admin=createClient(url,service,{auth:{persistSession:false,autoRefreshToken:false}});const {data,error}=await admin.from('city_traffic_snapshots').insert(rows).select('id');if(error)return Response.json({error:'Unable to save corridor snapshots',details:error.message},{status:502});
  return Response.json({ok:true,city,created:data?.length||rows.length,observed_at:new Date().toISOString()});
 }
+
+export default adaptWebHandler(handler);
