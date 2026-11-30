@@ -12,8 +12,8 @@ export default function TrafficMap(){
   let cancelled=false;
   const setup=async()=>{
    try{
-    TomTomConfig.instance.put({apiKey:key,language:'en-IN'});
-    map=new TomTomMap({mapLibre:{container:ref.current!,center:[80.25,13.05],zoom:11},style:'drivingDark'});
+    TomTomConfig.instance.put({apiKey:key,language:'en-GB'});
+    map=new TomTomMap({mapLibre:{container:ref.current!,center:[80.25,13.05],zoom:11}});
     map.mapLibreMap.on('load',async()=>{
      if(cancelled||!map)return;
      try{await TrafficFlowModule.get(map);await TrafficIncidentsModule.get(map);}catch(error){console.error('TomTom traffic layers could not initialize',error);}
