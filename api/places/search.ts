@@ -1,4 +1,5 @@
-export default async function handler(req:Request){
+import { adaptWebHandler } from "./_adapter";
+async function handler(req:Request){
  const url=new URL(req.url);const query=(url.searchParams.get('q')||'').trim();
  if(query.length<2||query.length>120)return Response.json({error:'Search query must contain 2–120 characters'},{status:400});
  const key=process.env.TOMTOM_API_KEY;
@@ -11,3 +12,4 @@ export default async function handler(req:Request){
  const data=await response.json();
  return Response.json({live:true,mode:'live',results:(data.results||[]).map((item:any)=>({id:item.id,label:item.poi?.name||item.address?.freeformAddress||query,address:item.address?.freeformAddress||'',position:{lat:item.position?.lat,lon:item.position?.lon},type:item.type}))},{headers:{'Cache-Control':'s-maxage=300, stale-while-revalidate=900'}});
 }
+export default adaptWebHandler(handler);
