@@ -10,6 +10,7 @@ import Alerts from './pages/Alerts';
 import History from './pages/History';
 import SettingsPage from './pages/Settings';
 import CityInsights from './pages/CityInsights';
+import Assistant from './pages/Assistant';
 import Placeholder from './pages/Placeholder';
 import Auth from './pages/Auth';
 import Landing from './pages/Landing';
@@ -32,7 +33,7 @@ function Workspace(){
  const [menu,setMenu]=useState(false);
  const [dark,setDark]=useState(true);
  useEffect(()=>{document.documentElement.dataset.theme=dark?'dark':'light'},[dark]);
- return <div className="app-shell"><Sidebar open={menu} onClose={()=>setMenu(false)}/><main className="main-area"><Topbar onMenu={()=>setMenu(true)} dark={dark} onTheme={()=>setDark(v=>!v)}/><div className="page-content"><Routes><Route path="/dashboard" element={<Dashboard/>}/><Route path="/routes" element={<RoutesPage/>}/><Route path="/traffic" element={<Traffic/>}/><Route path="/tracking" element={<Tracking/>}/><Route path="/alerts" element={<Alerts/>}/><Route path="/history" element={<History/>}/><Route path="/settings" element={<SettingsPage/>}/><Route path="/city-insights" element={<CityInsights/>}/><Route path="*" element={<Placeholder/>}/></Routes></div><footer className="app-footer"><span>© 2026 TrafficConnect</span><span>{supabase?'Secure citizen workspace':'Preview mode · sample data'}</span></footer></main></div>;
+ return <div className="app-shell"><Sidebar open={menu} onClose={()=>setMenu(false)}/><main className="main-area"><Topbar onMenu={()=>setMenu(true)} dark={dark} onTheme={()=>setDark(v=>!v)}/><div className="page-content"><Routes><Route path="/dashboard" element={<Dashboard/>}/><Route path="/routes" element={<RoutesPage/>}/><Route path="/traffic" element={<Traffic/>}/><Route path="/tracking" element={<Tracking/>}/><Route path="/alerts" element={<Alerts/>}/><Route path="/history" element={<History/>}/><Route path="/settings" element={<SettingsPage/>}/><Route path="/city-insights" element={<CityInsights/>}/><Route path="/assistant" element={<Assistant/>}/><Route path="*" element={<Placeholder/>}/></Routes></div><footer className="app-footer"><span>© 2026 TrafficConnect</span><span>{supabase?'Secure citizen workspace':'Preview mode · sample data'}</span></footer></main></div>;
 }
 export default function App(){
  const location=useLocation();
