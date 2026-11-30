@@ -1,4 +1,4 @@
-import {useState,type FormEvent} from 'react';import {Bot,ChevronDown,Send,Sparkles,UserRound,ShieldCheck,TriangleAlert} from 'lucide-react';import {supabase} from '../lib/supabase';
+import {useState,type FormEvent} from 'react';import {Bot,Send,Sparkles,UserRound,ShieldCheck,TriangleAlert} from 'lucide-react';import {supabase} from '../lib/supabase';
 type Message={role:'user'|'assistant';content:string};
 const cities=['Chennai','Mumbai','Delhi','Bengaluru','Hyderabad','Kolkata','Pune'];
 export default function Assistant(){const [city,setCity]=useState('Chennai');const [input,setInput]=useState('');const [busy,setBusy]=useState(false);const [error,setError]=useState('');const [messages,setMessages]=useState<Message[]>([{role:'assistant',content:'Hello. I can help you understand traffic conditions, compare route choices and make sense of your city’s mobility data. Ask me a travel question to get started.'}]);
