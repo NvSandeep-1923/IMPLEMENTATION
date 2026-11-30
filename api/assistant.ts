@@ -1,7 +1,8 @@
+import { adaptWebHandler } from "./_adapter";
 import {createClient} from '@supabase/supabase-js';
 const bounds:Record<string,string>={Chennai:'80.15,12.80,80.35,13.20',Mumbai:'72.75,18.85,72.98,19.30',Delhi:'76.80,28.40,77.40,28.90',Bengaluru:'77.45,12.80,77.75,13.15',Hyderabad:'78.30,17.25,78.65,17.55',Kolkata:'88.25,22.45,88.50,22.70',Pune:'73.75,18.40,73.98,18.65'};
 type Message={role:'user'|'assistant';content:string};
-export default async function handler(req:Request){
+async function handler(req:Request){
  if(req.method!=='POST')return Response.json({error:'Method not allowed'},{status:405});
  const token=(req.headers.get('authorization')||'').replace(/^Bearer\s+/i,'');if(!token)return Response.json({error:'Authentication required'},{status:401});
  const supabaseUrl=process.env.SUPABASE_URL||process.env.VITE_SUPABASE_URL,anon=process.env.SUPABASE_ANON_KEY||process.env.VITE_SUPABASE_ANON_KEY;
@@ -24,3 +25,5 @@ export default async function handler(req:Request){
  if(typeof answer!=='string'||!answer.trim())return Response.json({error:'AI provider returned no answer'},{status:502});
  return Response.json({answer,city,trafficContextAvailable:trafficContext.includes('TomTom live traffic incidents'),model});
 }
+
+export default adaptWebHandler(handler);
