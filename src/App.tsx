@@ -1,1 +1,35 @@
-import {useEffect,useState} from 'react';import {Navigate,Route,Routes,useLocation} from 'react-router-dom';import Sidebar from './components/Sidebar';import Topbar from './components/Topbar';import Dashboard from './pages/Dashboard';import Placeholder from './pages/Placeholder';import Auth from './pages/Auth';import {supabase} from './lib/supabase';function Protected({children}:{children:React.ReactNode}){const [checking,setChecking]=useState(true);useEffect(()=>{if(!supabase){setChecking(false);return}supabase.auth.getSession().then(()=>setChecking(false))},[]);if(checking)return <div className="loading-screen">Opening mobility workspace…</div>;return children}export default function App(){const [menu,setMenu]=useState(false);const [dark,setDark]=useState(true);const location=useLocation();useEffect(()=>{document.documentElement.dataset.theme=dark?'dark':'light'},[dark]);if(location.pathname==='/login'||location.pathname==='/register')return <Auth register={location.pathname==='/register'}/>;return <Protected><div className="app-shell"><Sidebar open={menu} onClose={()=>setMenu(false)}/><main className="main-area"><Topbar onMenu={()=>setMenu(true)} dark={dark} onTheme={()=>setDark(v=>!v)}/><div className="page-content"><Routes><Route path="/" element={<Navigate to="/dashboard" replace/>}/><Route path="/dashboard" element={<Dashboard/>}/><Route path="*" element={<Placeholder/>}/></Routes></div><footer className="app-footer"><span>© 2026 TrafficConnect</span><span>Built for more predictable urban journeys · {supabase?'DATABASE READY':'PREVIEW MODE'}</span></footer></main></div></Protected>}
+import {useEffect,useState,type ReactNode} from 'react';
+import {Navigate,Route,Routes,useLocation} from 'react-router-dom';
+import Sidebar from './components/Sidebar';
+import Topbar from './components/Topbar';
+import Dashboard from './pages/Dashboard';
+import Placeholder from './pages/Placeholder';
+import Auth from './pages/Auth';
+import Landing from './pages/Landing';
+import {supabase} from './lib/supabase';
+
+function Protected({children}:{children:ReactNode}){
+ const [status,setStatus]=useState<'loading'|'authenticated'|'signed-out'|'preview'>(supabase?'loading':'preview');
+ useEffect(()=>{
+  if(!supabase){setStatus('preview');return}
+  let active=true;
+  supabase.auth.getSession().then(({data})=>{if(active)setStatus(data.session?'authenticated':'signed-out')});
+  const {data:{subscription}}=supabase.auth.onAuthStateChange((_event,session)=>setStatus(session?'authenticated':'signed-out'));
+  return()=>{active=false;subscription.unsubscribe()};
+ },[]);
+ if(status==='loading')return <div className="loading-screen">Opening your mobility workspace…</div>;
+ if(status==='signed-out')return <Navigate to="/login" replace/>;
+ return children;
+}
+function Workspace(){
+ const [menu,setMenu]=useState(false);
+ const [dark,setDark]=useState(true);
+ useEffect(()=>{document.documentElement.dataset.theme=dark?'dark':'light'},[dark]);
+ return <div className="app-shell"><Sidebar open={menu} onClose={()=>setMenu(false)}/><main className="main-area"><Topbar onMenu={()=>setMenu(true)} dark={dark} onTheme={()=>setDark(v=>!v)}/><div className="page-content"><Routes><Route path="/dashboard" element={<Dashboard/>}/><Route path="*" element={<Placeholder/>}/></Routes></div><footer className="app-footer"><span>© 2026 TrafficConnect</span><span>{supabase?'Secure citizen workspace':'Preview mode · sample data'}</span></footer></main></div>;
+}
+export default function App(){
+ const location=useLocation();
+ if(location.pathname==='/login'||location.pathname==='/register')return <Auth register={location.pathname==='/register'}/>;
+ if(location.pathname==='/')return <Landing/>;
+ return <Protected><Workspace/></Protected>;
+}
