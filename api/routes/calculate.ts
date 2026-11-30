@@ -1,4 +1,5 @@
-export default async function handler(req:Request){
+import { adaptWebHandler } from "./_adapter";
+async function handler(req:Request){
  if(req.method!=='POST')return Response.json({error:'Method not allowed'},{status:405});
  let body:any;try{body=await req.json()}catch{return Response.json({error:'Invalid JSON'},{status:400})}
  const valid=(p:any)=>Array.isArray(p)&&p.length===2&&p.every((n:any)=>typeof n==='number'&&Number.isFinite(n));
@@ -16,3 +17,4 @@ export default async function handler(req:Request){
  if(!response.ok)return Response.json({error:'Routing provider request failed',providerStatus:response.status},{status:502});
  return Response.json({live:true,mode:'live',data:await response.json()},{headers:{'Cache-Control':'no-store'}});
 }
+export default adaptWebHandler(handler);
