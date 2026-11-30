@@ -6,7 +6,9 @@ import {MapPin,Maximize2,Minus,Plus,RadioTower} from 'lucide-react';
 export default function TrafficMap({city='Chennai'}:{city?:string}){
  const ref=useRef<HTMLDivElement>(null);
  useEffect(()=>{
-  const key=import.meta.env.VITE_TOMTOM_MAP_KEY as string|undefined;\n  const centers:Record<string,[number,number]>={Chennai:[80.25,13.05],Mumbai:[72.88,19.08],Delhi:[77.21,28.61],Bengaluru:[77.59,12.97],Hyderabad:[78.48,17.38],Kolkata:[88.36,22.57],Pune:[73.86,18.52]};\n  const center=centers[city]||centers.Chennai;
+  const key=import.meta.env.VITE_TOMTOM_MAP_KEY as string|undefined;
+  const centers:Record<string,[number,number]>={Chennai:[80.25,13.05],Mumbai:[72.88,19.08],Delhi:[77.21,28.61],Bengaluru:[77.59,12.97],Hyderabad:[78.48,17.38],Kolkata:[88.36,22.57],Pune:[73.86,18.52]};
+  const center=centers[city]||centers.Chennai;
   if(!key||!ref.current)return;
   let map:TomTomMap|undefined;
   let cancelled=false;
