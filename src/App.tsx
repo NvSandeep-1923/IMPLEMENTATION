@@ -3,6 +3,7 @@ import {Navigate,Route,Routes,useLocation} from 'react-router-dom';
 import Sidebar from './components/Sidebar';
 import Topbar from './components/Topbar';
 import Dashboard from './pages/Dashboard';
+import RoutesPage from './pages/Routes';
 import Placeholder from './pages/Placeholder';
 import Auth from './pages/Auth';
 import Landing from './pages/Landing';
@@ -25,7 +26,7 @@ function Workspace(){
  const [menu,setMenu]=useState(false);
  const [dark,setDark]=useState(true);
  useEffect(()=>{document.documentElement.dataset.theme=dark?'dark':'light'},[dark]);
- return <div className="app-shell"><Sidebar open={menu} onClose={()=>setMenu(false)}/><main className="main-area"><Topbar onMenu={()=>setMenu(true)} dark={dark} onTheme={()=>setDark(v=>!v)}/><div className="page-content"><Routes><Route path="/dashboard" element={<Dashboard/>}/><Route path="*" element={<Placeholder/>}/></Routes></div><footer className="app-footer"><span>© 2026 TrafficConnect</span><span>{supabase?'Secure citizen workspace':'Preview mode · sample data'}</span></footer></main></div>;
+ return <div className="app-shell"><Sidebar open={menu} onClose={()=>setMenu(false)}/><main className="main-area"><Topbar onMenu={()=>setMenu(true)} dark={dark} onTheme={()=>setDark(v=>!v)}/><div className="page-content"><Routes><Route path="/dashboard" element={<Dashboard/>}/><Route path="/routes" element={<RoutesPage/>}/><Route path="*" element={<Placeholder/>}/></Routes></div><footer className="app-footer"><span>© 2026 TrafficConnect</span><span>{supabase?'Secure citizen workspace':'Preview mode · sample data'}</span></footer></main></div>;
 }
 export default function App(){
  const location=useLocation();
