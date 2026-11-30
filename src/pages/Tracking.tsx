@@ -1,5 +1,5 @@
 import {useEffect,useRef,useState} from 'react';
-import {Crosshair,LocateFixed,MapPin,Navigation,Pause,Play,ShieldCheck,Timer,TriangleAlert} from 'lucide-react';
+import {Crosshair,MapPin,Navigation,Pause,Play,ShieldCheck,Timer,TriangleAlert} from 'lucide-react';
 type Sample={lat:number;lon:number;accuracy:number;speed:number|null;time:number};
 function distance(a:Sample,b:Sample){const R=6371,rad=(x:number)=>x*Math.PI/180,dLat=rad(b.lat-a.lat),dLon=rad(b.lon-a.lon),v=Math.sin(dLat/2)**2+Math.cos(rad(a.lat))*Math.cos(rad(b.lat))*Math.sin(dLon/2)**2;return 2*R*Math.atan2(Math.sqrt(v),Math.sqrt(1-v));}
 export default function Tracking(){
